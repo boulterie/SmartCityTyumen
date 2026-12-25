@@ -1,0 +1,15 @@
+.env
+.env.local
+.env.*.local
+.news-deps/
+netlify-release/
+.netlify/
+node_modules/
+dist/
+parser_venv/
+__pycache__/
+*.py[cod]
+*.log
+hosted-site/
+hosted-site-public/
+hosted-site-public.tar

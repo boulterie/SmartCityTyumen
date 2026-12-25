@@ -1,0 +1,51 @@
+@keyframes city-rise {
+  from { opacity:0; transform:translateY(14px) }
+  to { opacity:1; transform:none }
+}
+@keyframes city-lettering {
+  from { opacity:0; clip-path:inset(0 100% 0 0); transform:translateY(5%) }
+  to { opacity:1; clip-path:inset(0); transform:none }
+}
+@keyframes city-fade {
+  from { opacity:0 }
+  to { opacity:1 }
+}
+@keyframes city-open {
+  from { opacity:0; transform:translateY(10px) scale(.98) }
+  to { opacity:1; transform:none }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  #root { --ease-out:cubic-bezier(.2,.7,.25,1) }
+  .city-head { animation:city-fade .32s ease-out }
+  .city-relief { overflow:hidden }
+  .city-relief:not(.is-ready) .relief-title { opacity:0 }
+  .city-relief.is-ready > :first-child { animation:city-rise .58s var(--ease-out) backwards }
+  .city-relief.is-ready .relief-title { animation:city-lettering .7s var(--ease-out) .15s backwards }
+  .city-reveal { animation:city-rise .36s var(--ease-out) var(--reveal-delay,0ms) backwards }
+  .primary-nav a { position:relative }
+  .primary-nav a:is([aria-current],:hover) { border-color:transparent }
+  .primary-nav a::after {
+    content:''; position:absolute; inset:auto 0 -3px; height:3px;
+    background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .24s var(--ease-out)
+  }
+  .primary-nav a:is([aria-current],:hover,:focus-visible)::after { transform:scaleX(1) }
+  #root :is(.city-tools button,.city-action,.all-news,.city-chip,.send-message,.dialog-close) {
+    transition:background-color .18s,color .18s,translate .18s var(--ease-out),scale .14s
+  }
+  #root button:not(:disabled):is(.city-action,.all-news,.city-chip,.send-message,.dialog-close):active { scale:.97 }
+  .city-form,.project-detail,.page-search { animation:city-rise .24s var(--ease-out) }
+  .fixed.inset-0 { animation:city-fade .18s ease-out }
+  .dialog-panel,.city-chat { animation:city-open .26s var(--ease-out) }
+  .city-chat { transform-origin:bottom right }
+  .city-chat .custom-scrollbar > div { animation:city-rise .22s var(--ease-out) }
+  .catalog-picture img,.city-banner img,.portrait img { transition:scale .38s var(--ease-out) }
+  .all-news span { transition:translate .2s var(--ease-out) }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .catalog-card:hover .catalog-picture img,.city-banner:hover img,.member:hover .portrait img { scale:1.04 }
+  .all-news:hover span { translate:4px 0 }
+  .city-tools button:hover,.city-action:hover:not(:disabled),.all-news:hover { translate:0 -2px }
+}
+
