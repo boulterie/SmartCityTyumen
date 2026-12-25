@@ -1,10 +1,18 @@
 import {createReadStream, existsSync, statSync} from 'node:fs'
 import {createServer} from 'node:http'
-import {extname, resolve, sep} from 'node:path'
+import {dirname, extname, resolve, sep} from 'node:path'
+import {fileURLToPath} from 'node:url'
 import {chat} from './chat.mjs'
+import {build} from 'vite'
 
-const distDir = resolve(process.cwd(), 'dist')
+const projectDir = dirname(fileURLToPath(import.meta.url))
+const distDir = resolve(projectDir, 'dist')
 const port = Number(process.env.PORT || 8787)
+
+if (!existsSync(resolve(distDir, 'index.html'))) {
+  console.log('Production build not found; building the website...')
+  await build({root: projectDir})
+}
 
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
