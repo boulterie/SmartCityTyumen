@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "prestart": "npm run build",
     "start": "node server.mjs",
     "news": "python update_news.py --preview",
     "news:watch": "python update_news.py --preview --watch",

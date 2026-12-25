@@ -36,7 +36,7 @@ function sendFile(req, res, filePath) {
   }).pipe(res)
 }
 
-createServer((req, res) => {
+const server = createServer((req, res) => {
   chat(req, res, () => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(404).end()
@@ -66,6 +66,16 @@ createServer((req, res) => {
     res.writeHead(503, {'Content-Type': 'text/plain; charset=utf-8'})
     res.end('Сайт не собран. Сначала выполните npm run build')
   })
-}).listen(port, '0.0.0.0', () => {
+})
+
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`Port ${port} is already in use. Only one application process may use this port.`)
+    process.exit(1)
+  }
+  throw error
+})
+
+server.listen(port, '0.0.0.0', () => {
   console.log(`Smart City server listening on port ${port}`)
 })
