@@ -51,7 +51,7 @@ const server = createServer((req, res) => {
       return
     }
 
-    const url = new URL(req.url || '/', 'http://localhost')
+    const url = new URL(req.url || '/', 'http://server.invalid')
     const pathname = decodeURIComponent(url.pathname)
     const requestedPath = resolve(distDir, `.${pathname}`)
 

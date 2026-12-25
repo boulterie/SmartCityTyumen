@@ -4,6 +4,8 @@ import { supabase } from '../services/supabase';
 
 export const Account = React.createContext<User | null | undefined>(undefined);
 
+const authRedirectUrl = () => new URL(import.meta.env.BASE_URL, window.location.origin).href;
+
 export function SignedIn({ children }: { children: (user: User) => React.ReactNode }) {
   const user = useContext(Account);
   if (user === undefined) return <p role="status">Проверяем вход…</p>;
@@ -36,7 +38,7 @@ export function Login({onRecovered,initial=0}: {initial?:number;onRecovered?: ()
     setBusy(true);
     try {
       const {error} = await supabase.auth.resend({type:'signup', email:email.trim(),
-        options:{emailRedirectTo:location.origin + import.meta.env.BASE_URL}});
+        options:{emailRedirectTo:authRedirectUrl()}});
       setNotice(error ? authMessage(error) : 'Проверьте почту. Письмо может попасть в папку «Спам».');
     } finally {setBusy(false);}
   }
@@ -48,7 +50,7 @@ export function Login({onRecovered,initial=0}: {initial?:number;onRecovered?: ()
     const name = String(form.get('name') || '').trim();
     if (mode === 1 && !name) return setNotice('Укажите имя.');
     if ((mode === 1 || mode === 3) && password !== form.get('repeat')) return setNotice('Пароли не совпадают.');
-    const redirectTo = location.origin + import.meta.env.BASE_URL;
+    const redirectTo = authRedirectUrl();
     const credentials = {email:email.trim(),password};
     setBusy(true); setNotice('');
     try {

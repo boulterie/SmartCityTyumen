@@ -2,7 +2,9 @@
 
 В рабочем проекте схема уже применена. Для чистой базы сначала выполнить restore_catalog.sql, затем account_projects_and_teams.sql. Проверка check_account_access.sql выполняется в транзакции с откатом.
 
-Профиль использует email и full_name из Supabase Auth. Включить Email и Confirm email. В Authentication → URL Configuration указать Site URL опубликованного сайта и добавить точные разрешённые адреса возврата, включая http://127.0.0.1:4173/tyumen-smart-city/ для локальной версии.
+Профиль использует email и full_name из Supabase Auth. Включить Email и Confirm email. В Authentication → URL Configuration установить Site URL в `https://smartcitytmn.bothost.tech/` и добавить `https://smartcitytmn.bothost.tech/**` в Redirect URLs. Если адрес возврата, переданный приложением, не разрешён, Supabase может использовать Site URL. Для локальной версии дополнительно разрешить `http://127.0.0.1:4173/tyumen-smart-city/`.
+
+В шаблоне письма подтверждения использовать ссылку `{{ .ConfirmationURL }}`, чтобы Supabase сохранил переданный приложением адрес возврата. Не подставлять `localhost` или `{{ .SiteURL }}` непосредственно в ссылку.
 
 Для локальной проверки после сборки запустить в разных терминалах
 
