@@ -3,8 +3,13 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "main": "server.mjs",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "vite",
+    "start": "node server.mjs",
     "news": "python update_news.py --preview",
     "news:watch": "python update_news.py --preview --watch",
     "build": "vite build",

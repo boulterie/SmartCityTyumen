@@ -9,6 +9,6 @@ export default defineConfig({
     configureServer(server) { server.middlewares.use(chat) },
     configurePreviewServer(server) { server.middlewares.use(chat) }
   }],
-  // Указываем базовый путь для корректной работы на GitHub Pages.
-  base: '/tyumen-smart-city/'
+  // Корневой домен хостинга (GitHub Pages также можно настроить отдельно).
+  base: '/'
 })
